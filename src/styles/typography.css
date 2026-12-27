@@ -1,0 +1,16 @@
+/* Timeless Sans by Timeless. License: /fonts/LICENSE-Timeless.txt */
+@font-face {
+  font-family: "Timeless Sans";
+  src: url("/fonts/TimelessSansVF.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "Timeless Sans", system-ui, sans-serif;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
