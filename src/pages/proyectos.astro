@@ -27,7 +27,7 @@ type Service = {
 
 const services: Service[] = [
   { 
-    id: 'web', name: 'Diseño y desarrollo web', formattedName: 'Diseño y<br />desarrollo web', colorClass: 'bg-[#c4a3f8]', rgb: '196, 163, 248',
+    id: 'web', name: 'Comercio digital y desarrollo web', formattedName: 'Comercio digital y<br />desarrollo web', colorClass: 'bg-[#c4a3f8]', rgb: '196, 163, 248',
     circleImage: '/images/projects/web/circulo-web.jpg',
     projects: [
       { title: 'Exiven', description: 'Catálogo digital autogestionable en WordPress, optimizado para la exhibición ágil de productos.', media: '/videos/diseno-web/diseno-web-portafolio.mp4', poster: '/images/projects/web/1-Web-Exiven.jpg', type: 'video', tags: ['catálogo', 'web'], url: 'https://www.exiven.com/' },
@@ -36,7 +36,6 @@ const services: Service[] = [
       { title: 'Alfra', description: 'Landing page financiera orientada a la conversión, con embudo integrado para segmentación de leads.', media: '/videos/diseno-web/diseno-web-corporativas.mp4', poster: '/images/projects/web/4-web-alfra.jpg', type: 'video', tags: ['landing page', 'finanzas'], url: 'https://www.contadoresalfra.pe/' },
       { title: 'Corfrut', description: 'Catálogo corporativo bilingüe (ES/EN) estructurado para el posicionamiento de productos de exportación B2B.', media: '/videos/diseno-web/diseno-web-multilenguaje.mp4', poster: '/images/projects/web/5-web-corfrut.jpg', type: 'video', tags: ['web corporativa', 'B2B'], url: 'https://corfrutfresh.com/' },
       { title: 'EvilWorld', description: 'Tienda en línea optimizada para conversiones con pasarelas de pago y gestión de inventario.', media: '/videos/diseno-web/diseno-web-ecomerce.mp4', type: 'video', tags: ['e-commerce'], url: 'https://evilworld.pe/' },
-      { title: 'Smarticket', description: 'Estructura de impacto orientada a máxima conversión, diseñada para transformar clics en ventas reales.', media: '/videos/diseno-web/diseno-web-landing.mp4', type: 'video', tags: ['landing page', 'ventas'], url: 'https://www.smarticket.pe/' }
     ]
   },
   { 
@@ -44,15 +43,14 @@ const services: Service[] = [
     circleImage: '/images/projects/ia/circulo-ia.jpg',
     projects: [] // Se muestra la interfaz del Chat
   },
-  /*
   { 
     id: 'software', name: 'Desarrollo de software', formattedName: 'Desarrollo de<br />software', colorClass: 'bg-[#187ab0]', rgb: '24, 122, 176',
     circleImage: '/images/projects/software/circulo-software.jpg',
     projects: [
+      { title: 'Smarticket', description: 'Estructura de impacto orientada a máxima conversión, diseñada para transformar clics en ventas reales.', media: '/videos/diseno-web/diseno-web-landing.mp4', type: 'video', tags: ['landing page', 'ventas'], url: 'https://www.smarticket.pe/' },
       { title: 'Linkstation', description: 'Sistema de mensajería unificada, diseñado para centralizar y agilizar toda la comunicación en una sola plataforma.', media: '/images/projects/software/1-crm-linksation.jpg', type: 'image', tags: ['software', 'CRM'] }
     ]
   },
-  */
   { 
     id: 'marca', name: 'Identidad de marca', formattedName: 'Identidad de<br />marca', colorClass: 'bg-[#ff9768]', rgb: '255, 151, 104',
     circleImage: '/images/projects/marca/circulo-marca.jpg',
@@ -94,12 +92,12 @@ const allProjects = services.flatMap(service =>
       </p>
     </div>
     
-    <!-- Category Circles (Fila única de 3 esferas en móvil con títulos en 2 líneas) -->
-    <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 max-w-3xl mx-auto mb-20 px-2 justify-items-center">
-      {services.filter(s => s.id !== 'software').map((service, index) => (
+    <!-- Category Circles -->
+    <div class="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 max-w-4xl mx-auto mb-20 px-2 justify-items-center">
+      {services.map((service, index) => (
         <div class={`group flex flex-col items-center cursor-pointer w-full ${index === 0 ? 'is-active' : ''}`}>
           <div 
-            class={`service-circle w-[72px] h-[72px] sm:w-[120px] sm:h-[120px] md:w-[160px] md:h-[160px] rounded-full ${service.colorClass} cursor-pointer transition-all duration-300 transform hover:scale-105 shadow-lg overflow-hidden relative ${index === 0 ? 'scale-110' : ''}`}
+            class={`service-circle w-[60px] h-[60px] min-[375px]:w-[72px] min-[375px]:h-[72px] sm:w-[120px] sm:h-[120px] md:w-[160px] md:h-[160px] rounded-full ${service.colorClass} cursor-pointer transition-all duration-300 transform hover:scale-105 shadow-lg overflow-hidden relative ${index === 0 ? 'scale-110' : ''}`}
             data-rgb={service.rgb}
             data-category={service.id}
             style={index === 0 ? `box-shadow: 0 0 0 4px rgb(${service.rgb})` : ''}
@@ -139,7 +137,7 @@ const allProjects = services.flatMap(service =>
                   <span class="text-xs font-semibold">Próximamente</span>
                 </div>
               )}
-              {project.category === 'web' && project.url !== '#' && (
+              {project.url !== '#' && (
                 <a href={project.url} target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-10" aria-label={`Visitar sitio web de ${project.title}`}></a>
               )}
               {project.category === 'marca' && (
@@ -156,7 +154,7 @@ const allProjects = services.flatMap(service =>
             
             <div class="pt-3">
               <h3 class="text-white font-normal text-xl sm:text-[23px] leading-tight tracking-tight">
-                {project.category === 'web' && project.url !== '#' ? (
+                {project.url !== '#' ? (
                   <a href={project.url} target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">{project.title}</a>
                 ) : project.title}
               </h3>
