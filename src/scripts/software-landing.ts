@@ -17,25 +17,6 @@ if (root) {
     root.classList.add('is-enhanced');
   }
 
-  const menuButton = root.querySelector<HTMLButtonElement>('.sw-menu-toggle');
-  const nav = root.querySelector<HTMLElement>('#sw-navigation');
-  const closeMenu = () => {
-    menuButton?.setAttribute('aria-expanded', 'false');
-    nav?.classList.remove('is-open');
-  };
-  menuButton?.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    nav?.classList.toggle('is-open', open);
-  });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  root.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
-      closeMenu();
-      menuButton.focus();
-    }
-  });
-
   const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
   const stepNumber = root.querySelector<HTMLElement>('#sw-step-number');
   const stepProgress = root.querySelector<HTMLElement>('#sw-step-progress');
