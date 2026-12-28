@@ -15,47 +15,7 @@ const { service, relatedServices } = Astro.props;
 const whatsappHref = `https://wa.me/51901637020?text=${encodeURIComponent(
   `Hola, quiero información sobre ${service.shortName} para mi empresa.`
 )}`;
-const serviceUrl = new URL(service.href, Astro.site).toString();
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: service.title,
-  description: service.metaDescription,
-  url: serviceUrl,
-  areaServed: {
-    "@type": "Country",
-    name: "Perú"
-  },
-  provider: {
-    "@type": "Organization",
-    name: "Kitstation",
-    url: new URL("/", Astro.site).toString()
-  }
-};
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Inicio",
-      item: new URL("/", Astro.site).toString()
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Servicios",
-      item: new URL("/#servicios", Astro.site).toString()
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: service.shortName,
-      item: serviceUrl
-    }
-  ]
-};
+
 ---
 
 <BaseLayout
@@ -63,7 +23,7 @@ const breadcrumbSchema = {
   description={service.metaDescription}
   image={service.image}
   imageAlt={service.title}
-  structuredData={[serviceSchema, breadcrumbSchema]}
+  seo={{ name: service.shortName, service: { name: service.title, description: service.metaDescription, serviceType: service.shortName } }}
 >
   <Header />
   <main class="seo-service-page">

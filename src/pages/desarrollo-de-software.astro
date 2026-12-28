@@ -19,14 +19,7 @@ const differences = [
   { title: 'Visibilidad en cada etapa.', text: 'Compartimos avances, revisamos prioridades y validamos contigo. Sabes qué estamos construyendo y qué sigue en el proyecto.', note: 'Una colaboración cercana y continua.' },
   { title: 'Pensado para lo que viene.', text: 'Priorizamos seguridad, rendimiento y una base técnica que permita incorporar nuevas funciones cuando tu negocio las necesite.', note: 'Una solución que puede evolucionar.' },
 ];
-const faqs = [
-  { question: '¿Qué tipo de software puede desarrollar Kitstation?', answer: 'Creamos sistemas de gestión, plataformas digitales, paneles administrativos, aplicaciones personalizadas y soluciones de comercio electrónico. Cada desarrollo se adapta a las necesidades operativas y comerciales de tu empresa, priorizando la seguridad, el rendimiento y la escalabilidad.' },
-  { question: '¿Podemos empezar si solo tengo una idea?', answer: 'Sí. Podemos comenzar con una etapa de análisis para entender el problema, definir las funciones esenciales y preparar un alcance. Así tendrás una base clara para decidir cómo avanzar.' },
-  { question: '¿Pueden integrar la solución con mis sistemas actuales?', answer: 'Revisamos las herramientas que ya utiliza tu empresa y sus posibilidades de integración. A partir de ese diagnóstico, definimos cómo conectar datos y procesos con la nueva solución.' },
-  { question: '¿Cómo incorporan inteligencia artificial?', answer: 'Analizamos tus procesos operativos para identificar oportunidades de mejora. Desarrollamos automatizaciones, integraciones entre sistemas y soluciones con inteligencia artificial que permiten reducir tareas manuales, minimizar errores y mejorar la productividad.' },
-  { question: '¿Cuánto tiempo toma desarrollar un proyecto?', answer: 'El plazo depende del alcance, las integraciones y la complejidad técnica. Después del análisis inicial, proponemos etapas y entregables para que puedas evaluar el avance y organizar tus prioridades.' },
-  { question: '¿Ofrecen soporte después del lanzamiento?', answer: 'Sí. Brindamos mantenimiento, soporte técnico, actualizaciones y desarrollo de nuevas funcionalidades. Nuestro objetivo es que cada solución pueda evolucionar junto con las necesidades y el crecimiento de tu empresa.' },
-];
+import { softwareFaqs as faqs } from '../data/seo/faqs.js';
 const regions = ['Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca', 'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín', 'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco', 'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'];
 const statementLines = ['Tu equipo conoce el negocio.', 'Nosotros construimos la tecnología.', 'Juntos, hacemos que avance.'];
 const particles = Array.from({ length: 100 }, (_, i) => ({

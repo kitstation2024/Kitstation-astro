@@ -1,0 +1,14 @@
+---
+import { buildStructuredData, serializeStructuredData } from '../../lib/seo/structured-data.js';
+import type { PageSemantics } from '../../lib/seo/structured-data.js';
+
+interface Props {
+  title: string;
+  description: string;
+  robots?: string;
+  seo?: PageSemantics;
+}
+const { title, description, robots = '', seo = {} } = Astro.props;
+const graph = buildStructuredData({ path: Astro.url.pathname, title, description, status: Astro.response.status, robots, seo });
+---
+{graph && <script type="application/ld+json" set:html={serializeStructuredData(graph)} />}

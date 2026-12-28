@@ -5,7 +5,14 @@ interface Props {
 	bodyClass?: string;
 	hideFooter?: boolean;
 	hideChat?: boolean;
+	robots?: string;
+	seo?: PageSemantics;
 }
+
+import StructuredData from '../components/seo/StructuredData.astro';
+import { canonicalUrl, siteIdentity } from '../data/seo/site.js';
+import { pageDefaults } from '../data/seo/pages.js';
+import type { PageSemantics } from '../lib/seo/structured-data.js';
 
 import FooterKit from '../components/FooterKit.astro';
 import ContactLauncher from '../components/ContactLauncher.astro';
@@ -17,13 +24,15 @@ import '../styles/selects.css';
 
 const { 
 	title, 
-	description = "KitStation 2.0 - Digitaliza tu negocio. Automatiza tu crecimiento.", 
+	description = pageDefaults(Astro.url.pathname).description || siteIdentity.description,
 	bodyClass = "bg-white text-black",
 	hideFooter = false,
-	hideChat = false
+	hideChat = false,
+	robots = "index,follow",
+	seo = {}
 } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = canonicalUrl(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -42,6 +51,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 		<!-- SEO Meta Tags -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta name="robots" content={robots} />
+		<StructuredData title={title} description={description} robots={robots} seo={seo} />
 		<link rel="canonical" href={canonical} />
 
 		<!-- Open Graph / Facebook -->

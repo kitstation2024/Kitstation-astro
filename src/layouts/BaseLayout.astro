@@ -1,4 +1,8 @@
 ---
+import StructuredData from "../components/seo/StructuredData.astro";
+import { canonicalUrl, siteIdentity } from "../data/seo/site.js";
+import { pageDefaults } from "../data/seo/pages.js";
+import type { PageSemantics } from "../lib/seo/structured-data.js";
 import "../styles/typography.css";
 import "../styles/selects.css";
 import revealScript from "../scripts/reveal.js?url";
@@ -13,26 +17,21 @@ interface Props {
   imageAlt?: string;
   ogType?: string;
   robots?: string;
-  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  seo?: PageSemantics;
 }
 
 const {
-  title = "Kitstation | Agencia de Marketing Digital y Desarrollo Web en Perú",
-  description = "Creamos páginas web, campañas en Google Ads y Meta Ads, automatizaciones de WhatsApp y sistemas CRM para empresas en Perú.",
+  title = "Desarrollo de Software a Medida en Perú | Kitstation",
+  description = pageDefaults(Astro.url.pathname).description || siteIdentity.description,
   image = "/images/og-kitstation.jpg",
   imageAlt = "Portada de Kitstation con servicios de marketing digital y desarrollo web",
   ogType = "website",
   robots = "index,follow",
-  structuredData
+  seo = {}
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = canonicalUrl(Astro.url.pathname);
 const ogImage = new URL(image, Astro.site).toString();
-const structuredDataItems = Array.isArray(structuredData)
-  ? structuredData
-  : structuredData
-    ? [structuredData]
-    : [];
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 ---
 
@@ -68,9 +67,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
     <meta name="twitter:image" content={ogImage} />
 
     <title>{title}</title>
-    {structuredDataItems.map((item) => (
-      <script type="application/ld+json" set:html={JSON.stringify(item)} />
-    ))}
+    <StructuredData title={title} description={description} robots={robots} seo={seo} />
   </head>
   <body>
     <slot />

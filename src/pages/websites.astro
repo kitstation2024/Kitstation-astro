@@ -55,7 +55,7 @@ const websites = [
 ];
 ---
 
-<BaseLayout title="Páginas web | KitStation" description="Galeria de páginas web creadas por KitStation.">
+<BaseLayout title="Páginas web | KitStation" description="Galeria de páginas web creadas por KitStation." seo={{ projects: websites.map(website => ({ name: website.title, url: website.href })) }}>
   <main class="websites-page">
     <section class="websites-page__section">
       <div class="websites-page__shell">

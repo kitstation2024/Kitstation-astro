@@ -1,23 +1,6 @@
 ---
 // FAQ.astro
-const faqs = [
-  {
-    question: "¿Qué servicios ofrece Kitstation en Perú?",
-    answer: "Desarrollamos software a medida, sistemas empresariales, aplicaciones web y móviles, y soluciones de automatización. Integramos diseño, ingeniería de software e inteligencia artificial para optimizar procesos e impulsar el crecimiento de las empresas."
-  },
-  {
-    question: "¿Qué tipo de software puede desarrollar Kitstation?",
-    answer: "Creamos sistemas de gestión, plataformas digitales, paneles administrativos, aplicaciones personalizadas y soluciones de comercio electrónico. Cada desarrollo se adapta a las necesidades operativas y comerciales de tu empresa, priorizando la seguridad, el rendimiento y la escalabilidad."
-  },
-  {
-    question: "¿Cómo puede Kitstation automatizar los procesos de mi empresa?",
-    answer: "Analizamos tus procesos operativos para identificar oportunidades de mejora. Desarrollamos automatizaciones, integraciones entre sistemas y soluciones con inteligencia artificial que permiten reducir tareas manuales, minimizar errores y mejorar la productividad."
-  },
-  {
-    question: "¿Ofrecen soporte y evolución tecnológica después del desarrollo?",
-    answer: "Sí. Brindamos mantenimiento, soporte técnico, actualizaciones y desarrollo de nuevas funcionalidades. Nuestro objetivo es que cada solución pueda evolucionar junto con las necesidades y el crecimiento de tu empresa."
-  }
-];
+import { mainFaqs as faqs } from '../data/seo/faqs.js';
 ---
 
 <section class="w-full py-24 bg-white text-black flex flex-col items-center px-6 md:px-12">

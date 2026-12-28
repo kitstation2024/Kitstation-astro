@@ -27,20 +27,7 @@ const features = [
   }
 ];
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "LinkStation",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD"
-  },
-  description:
-    "LinkStation centraliza conversaciones, agentes y ventas en un CRM visual para equipos comerciales."
-};
+
 ---
 
 <BaseLayout
@@ -48,7 +35,6 @@ const structuredData = {
   description="LinkStation es una landing para presentar un CRM visual que organiza conversaciones, equipo y conversiones desde un solo tablero."
   image="/images/linkstation-crm.png"
   imageAlt="Vista del dashboard de LinkStation CRM"
-  structuredData={structuredData}
 >
   <main class="linkstation-page">
     <section class="hero linkstation-hero" id="app-movil">
