@@ -93,6 +93,7 @@ const particles = Array.from({ length: 100 }, (_, i) => ({
 
       <section class="sw-statement" aria-label="Construir con claridad">
         <div class="sw-statement-stage">
+          <canvas class="sw-stars-canvas" aria-hidden="true"></canvas>
           <div class="sw-starfield" aria-hidden="true">
             {particles.map((particle, i) => <span class:list={['sw-star', { 'sw-star-purple': i % 3 === 0 }]} style={`--x:${particle.x}%;--y:${particle.y}%;--size:${particle.size}px;--delay:${particle.delay}s;--duration:${particle.duration}s;`} />)}
           </div>

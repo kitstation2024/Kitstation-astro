@@ -1,5 +1,8 @@
+import { animateSoftwareStars } from './software-stars';
+
 const root = document.getElementById('software-landing');
 if (root) {
+  animateSoftwareStars(root);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const revealObserver = new IntersectionObserver((entries) => {
