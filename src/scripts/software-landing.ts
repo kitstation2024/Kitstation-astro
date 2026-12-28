@@ -37,12 +37,24 @@ if (root) {
   const stepNumber = root.querySelector<HTMLElement>('#sw-step-number');
   const stepProgress = root.querySelector<HTMLElement>('#sw-step-progress');
   const pageProgress = root.querySelector<HTMLElement>('.sw-progress');
+  const statement = root.querySelector<HTMLElement>('.sw-statement');
+  const statementWords = Array.from(root.querySelectorAll<HTMLElement>('.sw-statement-word'));
+  let litWordCount = -1;
   let framePending = false;
   let currentStep = -1;
   const updateScroll = () => {
     framePending = false;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     if (pageProgress) pageProgress.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0})`;
+    if (statement && statementWords.length) {
+      const bounds = statement.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (window.innerHeight * .25 - bounds.top) / Math.max(1, bounds.height - window.innerHeight * .75)));
+      const nextCount = reducedMotion.matches ? statementWords.length : Math.max(2, Math.ceil(progress * statementWords.length));
+      if (nextCount !== litWordCount) {
+        litWordCount = nextCount;
+        statementWords.forEach((word, index) => word.classList.toggle('is-lit', index < nextCount));
+      }
+    }
     const targetY = window.innerHeight * 0.48;
     let closest = 0;
     let distance = Infinity;

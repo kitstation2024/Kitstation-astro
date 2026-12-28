@@ -27,6 +27,14 @@ const faqs = [
   { question: '¿Ofrecen soporte después del lanzamiento?', answer: 'Sí. Brindamos mantenimiento, soporte técnico, actualizaciones y desarrollo de nuevas funcionalidades. Nuestro objetivo es que cada solución pueda evolucionar junto con las necesidades y el crecimiento de tu empresa.' },
 ];
 const regions = ['Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca', 'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín', 'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco', 'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'];
+const statementLines = ['Tu equipo conoce el negocio.', 'Nosotros construimos la tecnología.', 'Juntos, hacemos que avance.'];
+const particles = Array.from({ length: 100 }, (_, i) => ({
+  x: ((i * 73 + 17) % 997) / 10,
+  y: ((i * 137 + 43) % 991) / 10,
+  size: 2 + (i % 4),
+  delay: -(i % 19),
+  duration: 5 + (i % 8),
+}));
 ---
 
 <Layout title="Desarrollo de Software a Medida en Perú | Kitstation" description="Desarrollamos software a medida, aplicaciones móviles, sistemas empresariales y soluciones de inteligencia artificial y automatización para empresas en Perú." bodyClass="software-page" hideFooter={true} hideChat={true}>
@@ -83,7 +91,17 @@ const regions = ['Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Ca
         </div>
       </section>
 
-      <section class="sw-statement"><div class="sw-container"><p class="sw-eyebrow" data-reveal>Construir con claridad</p><p class="sw-statement-text" data-reveal>Tu equipo conoce el negocio.<br />Nosotros construimos la tecnología.<br /><span>Juntos, hacemos que avance.</span></p></div></section>
+      <section class="sw-statement" aria-label="Construir con claridad">
+        <div class="sw-statement-stage">
+          <div class="sw-starfield" aria-hidden="true">
+            {particles.map((particle, i) => <span class:list={['sw-star', { 'sw-star-purple': i % 3 === 0 }]} style={`--x:${particle.x}%;--y:${particle.y}%;--size:${particle.size}px;--delay:${particle.delay}s;--duration:${particle.duration}s;`} />)}
+          </div>
+          <p class="sw-statement-text">
+            <span class="sw-statement-accessible">{statementLines.join(' ')}</span>
+            <span class="sw-statement-visual" aria-hidden="true">{statementLines.map(line => <span class="sw-statement-line">{line.split(' ').map(word => <><span class="sw-statement-word">{word}</span>{' '}</>)}</span>)}</span>
+          </p>
+        </div>
+      </section>
 
       <section class="sw-section sw-work" id="proyectos">
         <div class="sw-container">
