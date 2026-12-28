@@ -54,7 +54,7 @@ body.software-page { background: #ffffff; color: #111111; }
 .sw-center { text-align: center; }
 .sw-center > p:not(.sw-eyebrow) { margin-inline: auto; }
 .sw-capabilities { border-block: 1px solid var(--sw-line); }
-.sw-capabilities::before { mask-image: radial-gradient(ellipse at 50% 35%,#000 0%,transparent 65%); }
+.sw-capabilities::before { background-image: radial-gradient(#0066ff52 1.2px, transparent 1.7px); mask-image: radial-gradient(ellipse at 50% 35%, #000 20%, transparent 85%); }
 .sw-capability-grid { margin-top: 66px; display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--sw-line); }
 .sw-capability-grid > article { padding: 28px 28px 12px; border-right: 1px solid var(--sw-line); transition: background .3s; }
 .sw-capability-grid > article:first-child { padding-left: 0; }

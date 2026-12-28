@@ -46,7 +46,6 @@ const particles = Array.from({ length: 100 }, (_, i) => ({
     <main id="sw-main">
       <section class="sw-hero sw-dots">
         <div class="sw-container">
-          <p class="sw-eyebrow sw-hero-intro"><span class="sw-live" aria-hidden="true"></span> Desarrollo de software a medida · Perú</p>
           <h1>Tu próximo salto.<br /><span>Lo construimos contigo.</span></h1>
           <div class="sw-hero-bottom">
             <div class="sw-hero-copy">
@@ -77,8 +76,8 @@ const particles = Array.from({ length: 100 }, (_, i) => ({
         <div class="sw-container">
           <div class="sw-section-heading" data-reveal><p class="sw-eyebrow">Cómo trabajamos</p><h2>De una necesidad de negocio<br />a una solución en tus manos.</h2><p>Un proceso conectado de principio a fin. Compartimos el contexto, tomamos decisiones contigo y validamos cada avance antes de dar el siguiente paso.</p></div>
           <div class="sw-process-grid">
-            <div class="sw-process-counter" aria-hidden="true"><span id="sw-step-number">01</span><div><span>01</span><span class="sw-step-track"><span id="sw-step-progress"></span></span><span>04</span></div><p>Una visión.<br />Cada etapa conectada.</p></div>
-            <div class="sw-steps">{steps.map((step, i) => <article class:list={['sw-step', { 'is-active': i === 0 }]} data-step={i}><span class="sw-step-dot" aria-hidden="true"></span><p class="sw-eyebrow"><span class="sw-mobile-step">0{i + 1} / </span>{step.label}</p><h3>{step.title}</h3><p>{step.text}</p><div class="sw-step-output">{step.output}</div></article>)}</div>
+            <div class="sw-process-counter" aria-hidden="true"><span id="sw-step-number">01</span><div><span>01</span><span class="sw-step-track"><span id="sw-step-progress"></span></span><span>04</span></div></div>
+            <div class="sw-steps">{steps.map((step, i) => <article class:list={['sw-step', { 'is-active': i === 0 }]} data-step={i}><span class="sw-step-dot" aria-hidden="true"></span><p class="sw-eyebrow"><span class="sw-mobile-step">0{i + 1} / </span>{step.label}</p><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
           </div>
         </div>
       </section>
