@@ -1,313 +1,118 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/software-landing.css';
+
+const capabilities = [
+  { number: '01', title: 'Productos y plataformas digitales', text: 'Sistemas empresariales, aplicaciones web y móviles diseñados alrededor de tu operación. De la primera idea a una solución lista para usar.', tags: ['Software a medida', 'Web & mobile'] },
+  { number: '02', title: 'Modernización de software', text: 'Hacemos evolucionar tus herramientas actuales. Mejoramos su arquitectura, conectamos tus sistemas y preparamos tu plataforma para crecer.', tags: ['Integraciones', 'Escalabilidad'] },
+  { number: '03', title: 'Inteligencia artificial y automatización', text: 'Convertimos procesos repetitivos en flujos inteligentes. Integramos IA donde puede aportar valor a tu equipo y a tus clientes.', tags: ['IA aplicada', 'Automatización'] },
+];
+const steps = [
+  { label: 'Entender el negocio', title: 'Primero, el problema correcto.', text: 'Escuchamos a tu equipo, revisamos tus procesos y definimos qué necesita cambiar. Acordamos prioridades, usuarios y resultados esperados antes de desarrollar.', output: 'Objetivos · Alcance · Hoja de ruta' },
+  { label: 'Diseñar la solución', title: 'Una visión compartida, antes del código.', text: 'Damos forma a la experiencia y a la arquitectura. Los prototipos permiten revisar los flujos y tomar decisiones con una idea clara del producto.', output: 'Experiencia de usuario · Prototipo · Arquitectura' },
+  { label: 'Construir y validar', title: 'Avanzamos con entregas que puedes probar.', text: 'Desarrollamos por etapas, integramos los sistemas necesarios y verificamos cada funcionalidad. Participas en las revisiones para mantener el producto alineado con tu operación.', output: 'Desarrollo · Integración · Pruebas' },
+  { label: 'Lanzar y evolucionar', title: 'El lanzamiento es un nuevo comienzo.', text: 'Preparamos la puesta en producción y acompañamos a tu equipo. El soporte, las mejoras y las nuevas funcionalidades permiten que la solución siga creciendo contigo.', output: 'Despliegue · Soporte · Evolución' },
+];
+const differences = [
+  { title: 'El negocio guía la tecnología.', text: 'Cada decisión parte de una necesidad real. Elegimos las herramientas y la arquitectura según tu operación, tus usuarios y la etapa de tu empresa.', note: 'Tecnología con un propósito claro.' },
+  { title: 'Visibilidad en cada etapa.', text: 'Compartimos avances, revisamos prioridades y validamos contigo. Sabes qué estamos construyendo y qué sigue en el proyecto.', note: 'Una colaboración cercana y continua.' },
+  { title: 'Pensado para lo que viene.', text: 'Priorizamos seguridad, rendimiento y una base técnica que permita incorporar nuevas funciones cuando tu negocio las necesite.', note: 'Una solución que puede evolucionar.' },
+];
+const faqs = [
+  { question: '¿Qué tipo de software puede desarrollar Kitstation?', answer: 'Creamos sistemas de gestión, plataformas digitales, paneles administrativos, aplicaciones personalizadas y soluciones de comercio electrónico. Cada desarrollo se adapta a las necesidades operativas y comerciales de tu empresa, priorizando la seguridad, el rendimiento y la escalabilidad.' },
+  { question: '¿Podemos empezar si solo tengo una idea?', answer: 'Sí. Podemos comenzar con una etapa de análisis para entender el problema, definir las funciones esenciales y preparar un alcance. Así tendrás una base clara para decidir cómo avanzar.' },
+  { question: '¿Pueden integrar la solución con mis sistemas actuales?', answer: 'Revisamos las herramientas que ya utiliza tu empresa y sus posibilidades de integración. A partir de ese diagnóstico, definimos cómo conectar datos y procesos con la nueva solución.' },
+  { question: '¿Cómo incorporan inteligencia artificial?', answer: 'Analizamos tus procesos operativos para identificar oportunidades de mejora. Desarrollamos automatizaciones, integraciones entre sistemas y soluciones con inteligencia artificial que permiten reducir tareas manuales, minimizar errores y mejorar la productividad.' },
+  { question: '¿Cuánto tiempo toma desarrollar un proyecto?', answer: 'El plazo depende del alcance, las integraciones y la complejidad técnica. Después del análisis inicial, proponemos etapas y entregables para que puedas evaluar el avance y organizar tus prioridades.' },
+  { question: '¿Ofrecen soporte después del lanzamiento?', answer: 'Sí. Brindamos mantenimiento, soporte técnico, actualizaciones y desarrollo de nuevas funcionalidades. Nuestro objetivo es que cada solución pueda evolucionar junto con las necesidades y el crecimiento de tu empresa.' },
+];
+const regions = ['Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca', 'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín', 'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco', 'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'];
 ---
 
-<Layout title="Desarrollo de Software - KitStation">
-  <main class="min-h-screen w-full flex flex-col lg:flex-row bg-black text-white">
-    
-    <!-- Left Column: Form -->
-    <section class="w-full lg:w-1/2 flex flex-col items-center justify-center p-8 lg:p-16 order-2 lg:order-1">
-      
-      <!-- Headers -->
-      <div class="w-full max-w-[450px] text-center mb-10">
-        <h1 class="font-semibold text-3xl md:text-[35px] md:leading-tight tracking-tight">
-          Desarrollo de software.
-        </h1>
-        <p class="text-[15px] text-gray-400 mt-4 leading-relaxed font-medium">
-          Soluciones a medida para escalar y optimizar procesos.
-        </p>
+<Layout title="Desarrollo de Software a Medida en Perú | Kitstation" description="Desarrollamos software a medida, aplicaciones móviles, sistemas empresariales y soluciones de inteligencia artificial y automatización para empresas en Perú." bodyClass="software-page" hideFooter={true} hideChat={true}>
+  <div class="sw" id="software-landing">
+    <a class="sw-skip" href="#sw-main">Ir al contenido</a>
+    <div class="sw-progress" aria-hidden="true"></div>
+    <header class="sw-header">
+      <div class="sw-container sw-nav">
+        <a href="/" class="sw-brand" aria-label="Kitstation, inicio">kitstation<span aria-hidden="true">®</span></a>
+        <button class="sw-menu-toggle" type="button" aria-expanded="false" aria-controls="sw-navigation">Menú <span aria-hidden="true">+</span></button>
+        <nav id="sw-navigation" aria-label="Navegación de desarrollo de software">
+          <a href="#soluciones">Soluciones</a><a href="#proceso">Cómo trabajamos</a><a href="#proyectos">Proyectos</a><a href="#preguntas">Preguntas</a>
+          <a class="sw-button sw-button-small" href="#hablemos">Hablemos <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
-
-      <!-- Form container -->
-      <div class="max-w-[450px] w-full">
-        <form id="contact-form-mail" class="space-y-4" action="/api/enviar-formulario" method="POST" data-mail-form>
-          <input type="hidden" name="formulario" value="Consultoría y Soporte" />
-          <input type="hidden" name="pagina_origen" value="" />
-          <!-- Honeypot anti-spam field -->
-          <div class="hidden" aria-hidden="true">
-            <label for="bot-field">No llenes este campo si eres humano:</label>
-            <input type="text" id="bot-field" name="website" tabindex="-1" />
-          </div>
-          <div class="relative">
-            <input 
-              type="text" 
-              name="name"
-              placeholder="Nombre completo"
-              maxlength="80"
-              class="w-full bg-[#111111] border border-[#222222] rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#0b709b] focus:ring-1 focus:ring-[#0b709b] transition-colors"
-              required
-            />
-            <p class="text-red-400 text-xs mt-1 hidden error-message">Este campo es obligatorio.</p>
-          </div>
-          <div class="relative">
-            <input 
-              type="email" 
-              name="email"
-              placeholder="Correo"
-              maxlength="100"
-              pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
-              class="w-full bg-[#111111] border border-[#222222] rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#0b709b] focus:ring-1 focus:ring-[#0b709b] transition-colors"
-              required
-            />
-            <p class="text-red-400 text-xs mt-1 hidden error-message">Ingresa un correo válido (ej: nombre@dominio.com).</p>
-          </div>
-          <div class="relative">
-            <input 
-              type="tel" 
-              id="celular-input"
-              name="phone"
-              placeholder="Celular"
-              maxlength="13"
-              class="w-full bg-[#111111] border border-[#222222] rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#0b709b] focus:ring-1 focus:ring-[#0b709b] transition-colors"
-              required
-            />
-            <p class="text-red-400 text-xs mt-1 hidden error-message">Ingresa un celular válido de 9 dígitos.</p>
-          </div>
-          <div class="relative" id="provincia-wrapper">
-            <input type="hidden" name="provincia" id="provincia-input" required>
-            <button 
-              type="button" 
-              id="provincia-trigger"
-              class="w-full bg-[#111111] border border-[#222222] rounded-lg px-4 py-2.5 text-sm text-gray-500 flex justify-between items-center focus:outline-none focus:border-[#0b709b] focus:ring-1 focus:ring-[#0b709b] transition-colors"
-            >
-              <span id="provincia-text" class="pointer-events-none">Provincia</span>
-              <svg id="provincia-arrow" class="fill-current h-4 w-4 text-gray-500 transition-transform duration-200 pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-            </button>
-
-            <!-- Custom Options Dropdown -->
-            <div 
-              id="provincia-dropdown" 
-              class="absolute top-full left-0 mt-2 w-full bg-[#111111] border border-[#222222] rounded-lg shadow-2xl z-50 hidden opacity-0 -translate-y-2 transition-all duration-200"
-            >
-              <ul class="max-h-[220px] overflow-y-auto py-2 custom-scrollbar">
-                {["Amazonas", "Áncash", "Apurímac", "Arequipa", "Ayacucho", "Cajamarca", "Callao", "Cusco", "Huancavelica", "Huánuco", "Ica", "Junín", "La Libertad", "Lambayeque", "Lima", "Loreto", "Madre de Dios", "Moquegua", "Pasco", "Piura", "Puno", "San Martín", "Tacna", "Tumbes", "Ucayali"].map(prov => (
-                  <li class="px-4 py-2 text-sm text-gray-400 hover:bg-[#222222] hover:text-white cursor-pointer transition-colors" data-value={prov}>{prov}</li>
-                ))}
-              </ul>
+    </header>
+    <main id="sw-main">
+      <section class="sw-hero sw-dots">
+        <div class="sw-container">
+          <p class="sw-eyebrow sw-hero-intro"><span class="sw-live" aria-hidden="true"></span> Desarrollo de software a medida · Perú</p>
+          <h1>Tu próximo salto.<br /><span>Lo construimos contigo.</span></h1>
+          <div class="sw-hero-bottom">
+            <div class="sw-hero-copy">
+              <p>Creamos sistemas, aplicaciones y soluciones a medida para impulsar el crecimiento de tu empresa. Unimos diseño, ingeniería e inteligencia artificial para convertir tus desafíos en tecnología que funciona.</p>
+              <div class="sw-actions"><a class="sw-button" href="#hablemos">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a><a class="sw-button sw-outline" href="#proceso">Conoce nuestro proceso <span aria-hidden="true">↓</span></a></div>
             </div>
-            <p class="text-red-400 text-xs mt-1 hidden error-message">Selecciona una provincia.</p>
+            <a class="sw-scroll" href="#soluciones"><span aria-hidden="true">↓</span> Explora lo que podemos crear</a>
           </div>
-          <div class="relative">
-            <textarea 
-              name="message"
-              placeholder="Cuéntanos cómo podemos ayudarte..."
-              rows="3"
-              maxlength="300"
-              class="w-full bg-[#111111] border border-[#222222] rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#0b709b] focus:ring-1 focus:ring-[#0b709b] transition-colors custom-scrollbar resize-none"
-              required
-            ></textarea>
-            <p class="text-red-400 text-xs mt-1 hidden error-message">El mensaje no puede estar vacío.</p>
-          </div>
-          <button 
-            type="submit"
-            class="w-full bg-[#0b709b] hover:opacity-90 text-white font-semibold text-sm py-2.5 px-5 rounded-lg transition-colors mt-2"
-          >
-            Enviar
-          </button>
-          <p class="form-feedback" role="status" aria-live="polite"></p>
-          
-          <div class="text-center pt-2">
-            <p class="text-xs text-gray-500">
-              Al avanzar, aceptas la <a href="/politicas-de-privacidad" class="underline hover:text-gray-300">Política de privacidad</a>
-            </p>
-          </div>
-        </form>
-      </div>
-    </section>
+          <div class="sw-principles"><span>LA BASE DE CADA PROYECTO</span><ul><li>Diseño centrado en personas</li><li>Ingeniería a medida</li><li>IA con propósito</li><li>Evolución continua</li></ul></div>
+        </div>
+        <span class="sw-hero-index" aria-hidden="true">01 — IDEAR. CREAR. CRECER.</span>
+      </section>
 
-    <!-- Right Column: Video -->
-    <section class="flex w-full lg:w-1/2 bg-[#041118] items-center justify-center relative overflow-hidden order-1 lg:order-2 min-h-[250px] md:min-h-[350px] lg:min-h-0">
-      <video 
-        src="/videos/desarrollo-software/video-desarrollo-software.mp4" 
-        class="w-full h-full object-cover scale-[1.5] lg:scale-100"
-        autoplay 
-        loop 
-        muted 
-        playsinline
-      ></video>
-    </section>
+      <section class="sw-trust sw-container" aria-label="Proyectos de Kitstation">
+        <p class="sw-eyebrow" data-reveal>Ideas que se convierten en productos.</p>
+        <div class="sw-client-names" data-reveal><span>Linkstation<span class="sw-client-plus">+</span></span><span>Smarticket<span class="sw-client-dot">●</span></span><a href="/proyectos">Conoce nuestros proyectos <span aria-hidden="true">↗</span></a></div>
+      </section>
 
-  </main>
+      <section class="sw-section sw-capabilities sw-dots" id="soluciones">
+        <div class="sw-container">
+          <div class="sw-section-heading sw-center" data-reveal><p class="sw-eyebrow">Qué podemos hacer por tu empresa</p><h2>Software que resuelve hoy.<br /><span class="sw-muted">Tecnología que crece contigo.</span></h2><p>Desde una nueva aplicación hasta la evolución de tus sistemas, construimos herramientas para simplificar tu operación y abrir nuevas oportunidades.</p></div>
+          <div class="sw-capability-grid">{capabilities.map(item => <article data-reveal><span class="sw-card-number">{item.number} /</span><h3>{item.title}</h3><p>{item.text}</p><div class="sw-tags">{item.tags.map(tag => <span>{tag}</span>)}</div><a href="#hablemos" aria-label={`Hablemos sobre ${item.title}`} class="sw-card-link">Exploremos tu idea <span aria-hidden="true">↗</span></a></article>)}</div>
+          <div class="sw-center sw-section-action" data-reveal><a href="#hablemos" class="sw-button sw-outline">Encuentra tu solución <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+
+      <section class="sw-section sw-process" id="proceso">
+        <div class="sw-container">
+          <div class="sw-section-heading" data-reveal><p class="sw-eyebrow">Cómo trabajamos</p><h2>De una necesidad de negocio<br />a una solución en tus manos.</h2><p>Un proceso conectado de principio a fin. Compartimos el contexto, tomamos decisiones contigo y validamos cada avance antes de dar el siguiente paso.</p></div>
+          <div class="sw-process-grid">
+            <div class="sw-process-counter" aria-hidden="true"><span id="sw-step-number">01</span><div><span>01</span><span class="sw-step-track"><span id="sw-step-progress"></span></span><span>04</span></div><p>Una visión.<br />Cada etapa conectada.</p></div>
+            <div class="sw-steps">{steps.map((step, i) => <article class:list={['sw-step', { 'is-active': i === 0 }]} data-step={i}><span class="sw-step-dot" aria-hidden="true"></span><p class="sw-eyebrow"><span class="sw-mobile-step">0{i + 1} / </span>{step.label}</p><h3>{step.title}</h3><p>{step.text}</p><div class="sw-step-output">{step.output}</div></article>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sw-statement"><div class="sw-container"><p class="sw-eyebrow" data-reveal>Construir con claridad</p><p class="sw-statement-text" data-reveal>Tu equipo conoce el negocio.<br />Nosotros construimos la tecnología.<br /><span>Juntos, hacemos que avance.</span></p></div></section>
+
+      <section class="sw-section sw-work" id="proyectos">
+        <div class="sw-container">
+          <div class="sw-heading-row" data-reveal><div><p class="sw-eyebrow">De las ideas a la realidad</p><h2>Productos con propósito.</h2></div><a class="sw-text-link" href="/proyectos">Ver todos los proyectos <span aria-hidden="true">↗</span></a></div>
+          <div class="sw-project-grid">
+            <article class="sw-project" data-reveal><div class="sw-project-top"><span class="sw-eyebrow">01 / Comunicación empresarial</span><span aria-hidden="true">↗</span></div><h3>Linkstation<span>+</span></h3><p>Un sistema de mensajería unificada para centralizar y agilizar la comunicación de tu empresa en una sola plataforma.</p><div class="sw-tags"><span>Software</span><span>CRM</span><span>Integraciones</span></div><a class="sw-card-link" href="https://linkstation.pe/" target="_blank" rel="noopener noreferrer">Conocer Linkstation <span aria-hidden="true">↗</span></a></article>
+            <article class="sw-project sw-project-alt" data-reveal><div class="sw-project-top"><span class="sw-eyebrow">02 / Gestión de eventos</span><span aria-hidden="true">↗</span></div><h3>Smarticket<span>●</span></h3><p>Una plataforma digital para gestionar tickets y controlar el acceso a eventos, conectando la experiencia de los asistentes con la operación del negocio.</p><div class="sw-tags"><span>Plataforma digital</span><span>Tickets</span><span>Control de acceso</span></div><a class="sw-card-link" href="https://www.smarticket.pe/" target="_blank" rel="noopener noreferrer">Conocer Smarticket <span aria-hidden="true">↗</span></a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sw-section sw-difference" id="enfoque"><div class="sw-container"><div class="sw-section-heading" data-reveal><p class="sw-eyebrow">Nuestra forma de construir</p><h2>Más que desarrollar.<br /><span class="sw-muted">Entender lo que necesitas.</span></h2></div><div class="sw-difference-grid">{differences.map((item, i) => <article data-reveal><span class="sw-card-number">0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p><div class="sw-difference-note"><span aria-hidden="true">↗</span>{item.note}</div></article>)}</div></div></section>
+
+      <section class="sw-section sw-faq" id="preguntas"><div class="sw-container sw-faq-grid"><div class="sw-section-heading" data-reveal><p class="sw-eyebrow">Antes de empezar</p><h2>Buenas preguntas.<br />Respuestas claras.</h2><p>Conversemos sobre lo que necesitas para dar el siguiente paso con confianza.</p><a class="sw-text-link" href="#hablemos">Cuéntanos tu caso <span aria-hidden="true">↗</span></a></div><div class="sw-faq-list" data-reveal>{faqs.map((faq, i) => <details name="software-faq" open={i === 0}><summary>{faq.question}<span aria-hidden="true">+</span></summary><div class="sw-faq-answer"><p>{faq.answer}</p></div></details>)}</div></div></section>
+
+      <section class="sw-contact sw-section" id="hablemos"><div class="sw-container sw-contact-grid"><div data-reveal><p class="sw-eyebrow">El siguiente paso empieza aquí</p><h2>Hagamos realidad<br /><span>tu próximo proyecto.</span></h2><p>¿Un sistema para tu operación, una nueva app o una idea por explorar? Cuéntanos qué quieres lograr y encontremos el camino para construirlo.</p><a class="sw-text-link" href="/proyectos">Explora nuestros proyectos <span aria-hidden="true">↗</span></a><div class="sw-contact-note"><span class="sw-live" aria-hidden="true"></span> Desde Perú, para el crecimiento de tu empresa.</div></div>
+      <form class="sw-form" id="software-contact-form" action="/api/enviar-formulario" method="POST" data-mail-form data-turnstile-theme="dark" data-reveal>
+        <input type="hidden" name="formulario" value="Consultoría y Soporte" /><input type="hidden" name="service" value="Desarrollo de software" /><input type="hidden" name="pagina_origen" value="" />
+        <div class="sw-honeypot" aria-hidden="true"><label for="sw-website">No completar</label><input id="sw-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <h3>Hablemos de tu proyecto.</h3><p>Déjanos tus datos y el contexto de tu idea.</p>
+        <div class="sw-form-row"><label for="sw-name">Nombre completo<input id="sw-name" name="name" autocomplete="name" maxlength="80" required placeholder="Tu nombre" /></label><label for="sw-email">Correo de trabajo<input id="sw-email" type="email" name="email" autocomplete="email" maxlength="100" required placeholder="nombre@empresa.com" /></label></div>
+        <div class="sw-form-row"><label for="sw-phone">Celular<input id="sw-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required placeholder="+51 999 999 999" /></label><label for="sw-region">Región<select id="sw-region" name="provincia" required><option value="" disabled selected>Selecciona tu región</option>{regions.map(region => <option value={region}>{region}</option>)}</select></label></div>
+        <label for="sw-message">¿Qué te gustaría construir?<textarea id="sw-message" name="message" rows="4" maxlength="300" required placeholder="Cuéntanos sobre tu empresa y el reto que quieres resolver."></textarea></label>
+        <button type="submit" class="sw-button">Conversemos <span aria-hidden="true">↗</span></button><p class="form-feedback" role="status" aria-live="polite"></p><p class="sw-form-legal">Al enviar, aceptas nuestra <a href="/politicas-de-privacidad">Política de privacidad</a>.</p>
+      </form></div></section>
+    </main>
+    <footer class="sw-footer"><div class="sw-container"><div class="sw-footer-top"><div><a class="sw-brand" href="/">kitstation<span aria-hidden="true">®</span></a><p>Diseño, ingeniería y tecnología.<br />Para empresas que quieren avanzar.</p></div><div><span class="sw-eyebrow">Explora</span><a href="#soluciones">Soluciones</a><a href="#proceso">Cómo trabajamos</a><a href="/proyectos">Proyectos</a></div><div><span class="sw-eyebrow">Kitstation</span><a href="/sobre-kit">Sobre nosotros</a><a href="/contacto">Contacto</a><a href="/">Inicio</a></div></div><div class="sw-footer-bottom"><span>© {new Date().getFullYear()} Kitstation. Todos los derechos reservados.</span><a href="/politicas-de-privacidad">Privacidad</a><a href="#software-landing">Volver arriba ↑</a></div></div></footer>
+  </div>
 </Layout>
-
-<style>
-  /* Scrollbar personalizado para el dropdown */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: #111111;
-    border-radius: 8px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #333333;
-    border-radius: 8px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #555555;
-  }
-</style>
-
 <script>
-  // Logica para Custom Select (Provincia)
-  const provinciaWrapper = document.getElementById('provincia-wrapper');
-  const provinciaTrigger = document.getElementById('provincia-trigger');
-  const provinciaDropdown = document.getElementById('provincia-dropdown');
-  const provinciaText = document.getElementById('provincia-text');
-  const provinciaInput = document.getElementById('provincia-input') as HTMLInputElement;
-  const provinciaArrow = document.getElementById('provincia-arrow');
-
-  if (provinciaWrapper && provinciaTrigger && provinciaDropdown && provinciaText && provinciaInput && provinciaArrow) {
-    const provinciaOptions = provinciaDropdown.querySelectorAll('li');
-
-    const closeDropdown = () => {
-      provinciaDropdown.classList.remove('opacity-100', 'translate-y-0');
-      provinciaDropdown.classList.add('opacity-0', '-translate-y-2');
-      provinciaArrow.classList.remove('rotate-180');
-      setTimeout(() => {
-        provinciaDropdown.classList.add('hidden');
-      }, 200);
-    };
-
-    provinciaTrigger.addEventListener('click', () => {
-      const isHidden = provinciaDropdown.classList.contains('hidden');
-      if (isHidden) {
-        provinciaDropdown.classList.remove('hidden');
-        // Pequeño timeout para permitir que se aplique display:block antes de la animación
-        setTimeout(() => {
-          provinciaDropdown.classList.remove('opacity-0', '-translate-y-2');
-          provinciaDropdown.classList.add('opacity-100', 'translate-y-0');
-          provinciaArrow.classList.add('rotate-180');
-        }, 10);
-      } else {
-        closeDropdown();
-      }
-    });
-
-    provinciaOptions.forEach(option => {
-      option.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement;
-        const value = target.getAttribute('data-value');
-        const text = target.innerText;
-        
-        if (value) {
-          provinciaInput.value = value;
-          provinciaText.innerText = text;
-          provinciaText.classList.remove('text-gray-500');
-          provinciaText.classList.add('text-white');
-          
-          // Limpiar el estado de error si lo hubiera
-          provinciaTrigger.classList.remove('border-red-500');
-          const errorMsg = provinciaWrapper.querySelector('.error-message');
-          if (errorMsg) errorMsg.classList.add('hidden');
-        }
-        
-        closeDropdown();
-      });
-    });
-
-    // Cerrar al hacer clic fuera
-    document.addEventListener('click', (e) => {
-      if (!provinciaWrapper.contains(e.target as Node)) {
-        if (!provinciaDropdown.classList.contains('hidden')) {
-          closeDropdown();
-        }
-      }
-    });
-  }
-
-  // Logica para el campo de celular
-  const phoneInput = document.getElementById('celular-input') as HTMLInputElement;
-  
-  if (phoneInput) {
-    phoneInput.addEventListener('focus', function() {
-      if (this.value.trim() === '') {
-        this.value = '+51 ';
-      }
-    });
-
-    phoneInput.addEventListener('input', function(e) {
-      const prefix = '+51 ';
-      
-      let cleanNumbers = '';
-      if (!this.value.startsWith(prefix)) {
-        cleanNumbers = this.value.replace(/[^0-9]/g, '');
-        let remainingNumbers = cleanNumbers;
-        if (cleanNumbers.startsWith('51')) {
-          remainingNumbers = cleanNumbers.substring(2);
-        }
-        // Limitar a 9 digitos
-        remainingNumbers = remainingNumbers.substring(0, 9);
-        this.value = prefix + remainingNumbers;
-      } else {
-        const afterPrefix = this.value.substring(prefix.length);
-        cleanNumbers = afterPrefix.replace(/[^0-9]/g, '');
-        // Limitar a 9 digitos
-        cleanNumbers = cleanNumbers.substring(0, 9);
-        this.value = prefix + cleanNumbers;
-      }
-    });
-  }
-
-  // Lógica de Validación Personalizada (Custom Form Validation)
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  
-  if (form) {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      // Honeypot check
-      const botField = document.getElementById('bot-field') as HTMLInputElement;
-      if (botField && botField.value) {
-        console.warn('Bot detectado.');
-        return;
-      }
-      
-      let isValid = true;
-      const inputs = form.querySelectorAll('input, textarea');
-      
-      inputs.forEach((input: any) => {
-        // En el caso del select custom (provinciaInput), la alerta visual va en el boton trigger
-        const isCustomSelect = input.id === 'provincia-input';
-        const visualTarget = isCustomSelect ? document.getElementById('provincia-trigger') : input;
-        const errorMsg = isCustomSelect ? document.getElementById('provincia-wrapper')?.querySelector('.error-message') : input.parentElement.querySelector('.error-message');
-        
-        // Reset styles
-        visualTarget?.classList.remove('border-red-500');
-        if (errorMsg) errorMsg.classList.add('hidden');
-        
-        let fieldIsValid = true;
-        
-        if (input.name === 'correo') {
-          // Validar regex de correo
-          const emailRegex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
-          if (!emailRegex.test(input.value)) {
-            fieldIsValid = false;
-          }
-        } else if (input.name === 'celular') {
-          // Validar que tenga exactamente +51 y 9 dígitos
-          if (input.value.length !== 13) {
-            fieldIsValid = false;
-          }
-        } else {
-          // Para los demás, solo verificar que no estén vacíos
-          if (!input.value.trim()) {
-            fieldIsValid = false;
-          }
-        }
-        
-        if (!fieldIsValid) {
-          isValid = false;
-          visualTarget?.classList.add('border-red-500');
-          if (errorMsg) errorMsg.classList.remove('hidden');
-        }
-      });
-      
-      if (isValid) {
-        // Enviar formulario (aquí iría tu logica de fetch)
-        // form.submit(); // Descomentar si se hace submit tradicional
-        alert('Formulario validado y listo para enviar.');
-      }
-    });
-  }
+  import '../scripts/software-landing';
 </script>
