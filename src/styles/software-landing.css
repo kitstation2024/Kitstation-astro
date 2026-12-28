@@ -31,6 +31,7 @@ body.software-page { background: #ffffff; color: #111111; }
 .sw-hero-intro { display: flex; align-items: center; animation: sw-enter .8s both; }
 .sw-hero h1 { font-size: clamp(38px,4.4vw,60px); line-height: 1.05; letter-spacing: -.052em; max-width: 1100px; margin-top: 36px; animation: sw-enter .9s .1s both; }
 .sw-hero h1 > span { color: var(--sw-accent); }
+.sw-title-dot { display: inline-block; width: .32em; height: .32em; margin-right: .18em; border-radius: 50%; background: var(--sw-accent); vertical-align: .12em; }
 .sw-hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 34px; animation: sw-enter .9s .2s both; }
 .sw-hero-copy { max-width: 650px; }
 .sw-hero-copy > p { max-width: 620px; color: #414754; font-size: 17px; line-height: 1.8; }
