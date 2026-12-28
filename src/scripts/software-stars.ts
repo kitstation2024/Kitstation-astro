@@ -37,7 +37,7 @@ export function animateSoftwareStars(root: HTMLElement) {
       const twinkle = motion.matches ? .7 : .65 + Math.sin(distance * .007 + star.phase) * .25;
       const alpha = Math.max(0, edgeFade * depthFade * twinkle);
       const radius = Math.min(3, star.radius / Math.sqrt(depth));
-      const rgb = star.purple ? '184,128,225' : '226,224,153';
+      const rgb = star.purple ? '78,137,230' : '0,102,255';
       const halo = context.createRadialGradient(x, y, 0, x, y, radius * 5);
       halo.addColorStop(0, `rgba(${rgb},${alpha * .55})`);
       halo.addColorStop(.3, `rgba(${rgb},${alpha * .16})`);
