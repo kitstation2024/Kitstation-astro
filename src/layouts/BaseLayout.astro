@@ -1,5 +1,6 @@
 ---
 import "../styles/typography.css";
+import "../styles/selects.css";
 import revealScript from "../scripts/reveal.js?url";
 import formsScript from "../scripts/forms.js?url";
 import GoogleTag from "../components/GoogleTag.astro";
@@ -88,5 +89,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
       }
     </script>
     <script type="module" src={formsScript}></script>
+    <script>
+      import '../scripts/selects';
+    </script>
   </body>
 </html>

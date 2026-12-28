@@ -13,6 +13,7 @@ import GoogleTag from '../components/GoogleTag.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import formsScript from '../scripts/forms.js?url';
 import '../styles/typography.css';
+import '../styles/selects.css';
 
 const { 
 	title, 
@@ -66,6 +67,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 		{!hideChat && <ContactLauncher />}
 		<CookieBanner />
 		<script type="module" src={formsScript}></script>
+		<script>
+			import '../scripts/selects';
+		</script>
 	</body>
 </html>
 

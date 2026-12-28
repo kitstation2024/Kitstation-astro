@@ -114,29 +114,36 @@ import FooterKit from '../components/FooterKit.astro';
               
               <!-- Provincia Dropdown -->
               <div class="relative" id="provincia-wrapper">
-                <label class="block text-[13px] font-semibold text-gray-700 mb-2">Provincia</label>
-                <input type="hidden" name="provincia" id="provincia-input" required>
-                <button 
-                  type="button" 
-                  id="provincia-trigger"
-                  class="w-full bg-white border border-gray-200 hover:border-gray-300 rounded-xl px-4 py-3.5 text-sm text-gray-500 flex justify-between items-center focus:outline-none focus:border-[#0052CC] focus:ring-1 focus:ring-[#0052CC] transition-all"
-                >
-                  <span id="provincia-text" class="pointer-events-none">Selecciona</span>
-                  <svg id="provincia-arrow" class="fill-current h-4 w-4 text-gray-400 transition-transform duration-200 pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                </button>
-    
-                <!-- Custom Options Dropdown -->
-                <div 
-                  id="provincia-dropdown" 
-                  class="absolute top-full left-0 mt-2 w-full bg-white border border-gray-100 rounded-xl shadow-xl z-50 hidden opacity-0 -translate-y-2 transition-all duration-200 overflow-hidden"
-                >
-                  <ul class="max-h-[200px] overflow-y-auto py-2 custom-scrollbar">
-                    {["Amazonas", "Áncash", "Apurímac", "Arequipa", "Ayacucho", "Cajamarca", "Callao", "Cusco", "Huancavelica", "Huánuco", "Ica", "Junín", "La Libertad", "Lambayeque", "Lima", "Loreto", "Madre de Dios", "Moquegua", "Pasco", "Piura", "Puno", "San Martín", "Tacna", "Tumbes", "Ucayali"].map(prov => (
-                      <li class="px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-black cursor-pointer transition-colors" data-value={prov}>{prov}</li>
-                    ))}
-                  </ul>
-                </div>
-                <p class="text-red-500 text-xs mt-1 hidden error-message">Selecciona una provincia.</p>
+                <label for="provincia-input" class="block text-[13px] font-semibold text-gray-700 mb-2">Provincia</label>
+                <select name="provincia" id="provincia-input" aria-label="Provincia" required>
+              <option value="" disabled selected>Selecciona una provincia</option>
+              <option value="Amazonas">Amazonas</option>
+              <option value="Áncash">Áncash</option>
+              <option value="Apurímac">Apurímac</option>
+              <option value="Arequipa">Arequipa</option>
+              <option value="Ayacucho">Ayacucho</option>
+              <option value="Cajamarca">Cajamarca</option>
+              <option value="Callao">Callao</option>
+              <option value="Cusco">Cusco</option>
+              <option value="Huancavelica">Huancavelica</option>
+              <option value="Huánuco">Huánuco</option>
+              <option value="Ica">Ica</option>
+              <option value="Junín">Junín</option>
+              <option value="La Libertad">La Libertad</option>
+              <option value="Lambayeque">Lambayeque</option>
+              <option value="Lima">Lima</option>
+              <option value="Loreto">Loreto</option>
+              <option value="Madre de Dios">Madre de Dios</option>
+              <option value="Moquegua">Moquegua</option>
+              <option value="Pasco">Pasco</option>
+              <option value="Piura">Piura</option>
+              <option value="Puno">Puno</option>
+              <option value="San Martín">San Martín</option>
+              <option value="Tacna">Tacna</option>
+              <option value="Tumbes">Tumbes</option>
+              <option value="Ucayali">Ucayali</option>
+            </select>
+            <p class="text-red-500 text-xs mt-1 hidden error-message">Selecciona una provincia.</p>
               </div>
             </div>
 
@@ -223,72 +230,6 @@ import FooterKit from '../components/FooterKit.astro';
 
   // --- FORM LOGIC ---
   // Logica para Custom Select (Provincia)
-  const provinciaWrapper = document.getElementById('provincia-wrapper');
-  const provinciaTrigger = document.getElementById('provincia-trigger');
-  const provinciaDropdown = document.getElementById('provincia-dropdown');
-  const provinciaText = document.getElementById('provincia-text');
-  const provinciaInput = document.getElementById('provincia-input') as HTMLInputElement;
-  const provinciaArrow = document.getElementById('provincia-arrow');
-
-  if (provinciaWrapper && provinciaTrigger && provinciaDropdown && provinciaText && provinciaInput && provinciaArrow) {
-    const provinciaOptions = provinciaDropdown.querySelectorAll('li');
-
-    const closeDropdown = () => {
-      provinciaDropdown.classList.remove('opacity-100', 'translate-y-0');
-      provinciaDropdown.classList.add('opacity-0', '-translate-y-2');
-      provinciaArrow.classList.remove('rotate-180');
-      setTimeout(() => {
-        provinciaDropdown.classList.add('hidden');
-      }, 200);
-    };
-
-    provinciaTrigger.addEventListener('click', () => {
-      const isHidden = provinciaDropdown.classList.contains('hidden');
-      if (isHidden) {
-        provinciaDropdown.classList.remove('hidden');
-        // Pequeño timeout para permitir que se aplique display:block antes de la animación
-        setTimeout(() => {
-          provinciaDropdown.classList.remove('opacity-0', '-translate-y-2');
-          provinciaDropdown.classList.add('opacity-100', 'translate-y-0');
-          provinciaArrow.classList.add('rotate-180');
-        }, 10);
-      } else {
-        closeDropdown();
-      }
-    });
-
-    provinciaOptions.forEach(option => {
-      option.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement;
-        const value = target.getAttribute('data-value');
-        const text = target.innerText;
-        
-        if (value) {
-          provinciaInput.value = value;
-          provinciaText.innerText = text;
-          provinciaText.classList.remove('text-gray-500');
-          provinciaText.classList.add('text-black');
-          
-          // Limpiar el estado de error si lo hubiera
-          provinciaTrigger.classList.remove('border-red-500');
-          const errorMsg = provinciaWrapper.querySelector('.error-message');
-          if (errorMsg) errorMsg.classList.add('hidden');
-        }
-        
-        closeDropdown();
-      });
-    });
-
-    // Cerrar al hacer clic fuera
-    document.addEventListener('click', (e) => {
-      if (!provinciaWrapper.contains(e.target as Node)) {
-        if (!provinciaDropdown.classList.contains('hidden')) {
-          closeDropdown();
-        }
-      }
-    });
-  }
-
   // Logica para el campo de celular
   const phoneInput = document.getElementById('celular-input') as HTMLInputElement;
   
