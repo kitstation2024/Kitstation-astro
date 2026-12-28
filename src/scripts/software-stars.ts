@@ -6,13 +6,14 @@ export function animateSoftwareStars(root: HTMLElement) {
   if (!canvas || !stage || !section || !context) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const palette = ['65,120,235', '146,106,205', '103,158,225', '73,162,177', '180,151,91', '174,125,183'];
   const stars = Array.from({ length: 160 }, (_, i) => ({
     x: (((i * 73 + 17) % 997) / 997 - .5) * 2.5,
     y: (((i * 137 + 43) % 991) / 991 - .5) * 2.5,
     depth: .15 + ((i * 31) % 157) / 157 * 1.85,
     radius: .55 + (i % 5) * .22,
     phase: i * 1.7,
-    purple: i % 3 === 0,
+    color: palette[i % palette.length],
   }));
   let width = 1;
   let height = 1;
@@ -37,7 +38,7 @@ export function animateSoftwareStars(root: HTMLElement) {
       const twinkle = motion.matches ? .7 : .65 + Math.sin(distance * .007 + star.phase) * .25;
       const alpha = Math.max(0, edgeFade * depthFade * twinkle);
       const radius = Math.min(3, star.radius / Math.sqrt(depth));
-      const rgb = star.purple ? '78,137,230' : '0,102,255';
+      const rgb = star.color;
       const halo = context.createRadialGradient(x, y, 0, x, y, radius * 5);
       halo.addColorStop(0, `rgba(${rgb},${alpha * .55})`);
       halo.addColorStop(.3, `rgba(${rgb},${alpha * .16})`);
