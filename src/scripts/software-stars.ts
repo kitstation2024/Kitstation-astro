@@ -1,8 +1,9 @@
 export function animateSoftwareStars(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('.sw-stars-canvas');
   const stage = root.querySelector<HTMLElement>('.sw-statement-stage');
+  const section = root.querySelector<HTMLElement>('.sw-statement');
   const context = canvas?.getContext('2d');
-  if (!canvas || !stage || !context) return;
+  if (!canvas || !stage || !section || !context) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const stars = Array.from({ length: 160 }, (_, i) => ({
@@ -16,34 +17,26 @@ export function animateSoftwareStars(root: HTMLElement) {
   let width = 1;
   let height = 1;
   let frame = 0;
-  let previousTime = 0;
-  let elapsed = 0;
   let visible = false;
-  let pointerX = 0;
-  let pointerY = 0;
-  let offsetX = 0;
-  let offsetY = 0;
 
-  const paint = (delta: number) => {
-    elapsed += delta;
+  const paint = () => {
+    frame = 0;
+    // Position, depth and brightness depend only on scroll, never on time.
+    // Scrolling back restores the same field; stopping freezes every star.
+    const bounds = section.getBoundingClientRect();
+    const distance = motion.matches ? 0 : Math.max(0, Math.min(bounds.height, window.innerHeight - bounds.top));
+    const travel = distance * .0024;
     context.clearRect(0, 0, width, height);
-    offsetX += (pointerX - offsetX) * .04;
-    offsetY += (pointerY - offsetY) * .04;
     stars.forEach(star => {
-      if (!motion.matches) {
-        // Perspective makes the field travel towards the viewer, rather than
-        // only blinking in place. Each particle wraps beyond the visible edges.
-        star.depth -= delta * .11;
-        if (star.depth < .12) star.depth += 1.88;
-      }
-      const x = width * .5 + star.x * width * .52 / star.depth + offsetX / star.depth;
-      const y = height * .5 + star.y * height * .52 / star.depth + offsetY / star.depth;
+      const depth = .12 + ((star.depth - .12 - travel) % 1.88 + 1.88) % 1.88;
+      const x = width * .5 + star.x * width * .52 / depth;
+      const y = height * .5 + star.y * height * .52 / depth;
       if (x < -20 || x > width + 20 || y < -20 || y > height + 20) return;
       const edgeFade = Math.min(1, x / 90, (width - x) / 90, y / 70, (height - y) / 70);
-      const depthFade = Math.min(1, (2 - star.depth) * 2);
-      const twinkle = motion.matches ? .7 : .65 + Math.sin(elapsed * 1.8 + star.phase) * .25;
+      const depthFade = Math.min(1, (2 - depth) * 2);
+      const twinkle = motion.matches ? .7 : .65 + Math.sin(distance * .007 + star.phase) * .25;
       const alpha = Math.max(0, edgeFade * depthFade * twinkle);
-      const radius = Math.min(3, star.radius / Math.sqrt(star.depth));
+      const radius = Math.min(3, star.radius / Math.sqrt(depth));
       const rgb = star.purple ? '184,128,225' : '226,224,153';
       const halo = context.createRadialGradient(x, y, 0, x, y, radius * 5);
       halo.addColorStop(0, `rgba(${rgb},${alpha * .55})`);
@@ -59,20 +52,8 @@ export function animateSoftwareStars(root: HTMLElement) {
       context.fill();
     });
   };
-  const tick = (time: number) => {
-    frame = 0;
-    if (!visible || document.hidden || motion.matches) return;
-    const delta = previousTime ? Math.min((time - previousTime) / 1000, .05) : 0;
-    previousTime = time;
-    paint(delta);
-    frame = requestAnimationFrame(tick);
-  };
   const sync = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    previousTime = 0;
-    if (motion.matches) { paint(0); return; }
-    if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (visible && !document.hidden && !frame) frame = requestAnimationFrame(paint);
   };
   const resize = () => {
     const bounds = stage.getBoundingClientRect();
@@ -82,7 +63,7 @@ export function animateSoftwareStars(root: HTMLElement) {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    paint(0);
+    paint();
   };
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(stage);
@@ -91,13 +72,7 @@ export function animateSoftwareStars(root: HTMLElement) {
     sync();
   });
   visibilityObserver.observe(stage);
-  stage.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || motion.matches) return;
-    const bounds = stage.getBoundingClientRect();
-    pointerX = ((event.clientX - bounds.left) / width - .5) * 28;
-    pointerY = ((event.clientY - bounds.top) / height - .5) * 20;
-  }, { passive: true });
-  stage.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
+  window.addEventListener('scroll', sync, { passive: true });
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
   resize();
@@ -106,6 +81,7 @@ export function animateSoftwareStars(root: HTMLElement) {
     cancelAnimationFrame(frame);
     resizeObserver.disconnect();
     visibilityObserver.disconnect();
+    window.removeEventListener('scroll', sync);
     document.removeEventListener('visibilitychange', sync);
     motion.removeEventListener('change', sync);
   });
