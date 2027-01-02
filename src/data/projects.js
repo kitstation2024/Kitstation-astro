@@ -22,7 +22,7 @@ export const projectServices = [
     circleImage: '/images/projects/software/circulo-software.jpg',
     projects: [
       { title: 'Smarticket', description: 'Estructura de impacto orientada a máxima conversión, diseñada para transformar clics en ventas reales.', media: '/videos/diseno-web/diseno-web-landing.mp4', type: 'video', tags: ['landing page', 'ventas'], url: 'https://www.smarticket.pe/' },
-      { title: 'Linkstation', description: 'Sistema de mensajería unificada, diseñado para centralizar y agilizar toda la comunicación en una sola plataforma.', media: '/images/projects/software/1-crm-linksation.jpg', type: 'image', tags: ['software', 'CRM'] }
+      { title: 'Linkstation', description: 'Sistema de mensajería unificada, diseñado para centralizar y agilizar toda la comunicación en una sola plataforma.', media: '/images/projects/software/1-crm-linksation.jpg', type: 'image', tags: ['software', 'CRM'], url: 'https://linkstation.pe/' }
     ]
   },
   { 
